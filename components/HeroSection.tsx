@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageCircle, Play, ChevronDown } from "lucide-react";
+import { MessageCircle, Play, ChevronDown, Phone } from "lucide-react";
 
 const trustPoints = [
   "Mobile Responsive",
@@ -121,14 +121,14 @@ export default function HeroSection() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              className="flex flex-col sm:flex-row gap-4"
+              className="flex flex-col sm:flex-row gap-3"
             >
               <a
                 href="#contact"
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 text-white font-bold text-base shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 hover:scale-105 transition-all duration-300"
               >
                 <Play className="w-4 h-4" />
-                Request Free Demo
+                Contact Us
               </a>
               <a
                 href="https://wa.me/919905429650"
@@ -138,6 +138,30 @@ export default function HeroSection() {
               >
                 <MessageCircle className="w-5 h-5 text-green-400" />
                 Chat on WhatsApp
+              </a>
+            </motion.div>
+
+            {/* Phone number — prominent clickable */}
+            <motion.div
+              custom={5}
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              className="mt-5"
+            >
+              <a
+                href="tel:+919905429650"
+                className="inline-flex items-center gap-3 group"
+              >
+                <div className="w-10 h-10 rounded-full bg-white/15 border border-white/30 flex items-center justify-center group-hover:bg-white/25 transition-colors">
+                  <Phone className="w-4 h-4 text-amber-400" />
+                </div>
+                <div>
+                  <div className="text-white font-bold text-xl font-['Poppins'] group-hover:text-amber-400 transition-colors">
+                    +91 9905429650
+                  </div>
+                  <div className="text-blue-300 text-xs">Tap to call · Free consultation</div>
+                </div>
               </a>
             </motion.div>
           </div>

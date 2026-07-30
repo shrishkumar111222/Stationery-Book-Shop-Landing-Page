@@ -1,6 +1,6 @@
 "use client";
 
-import { Printer, Phone, MapPin, Mail } from "lucide-react";
+import { Phone, MapPin, MessageCircle } from "lucide-react";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -9,40 +9,65 @@ export default function Footer() {
     <footer className="bg-gray-950 text-gray-400 py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8 mb-10">
-          {/* Brand */}
+
+          {/* Contact Info — primary column */}
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-800 to-blue-600 flex items-center justify-center">
-                <Printer className="w-5 h-5 text-white" />
+            {/* Big phone number */}
+            <a
+              href="tel:+919905429650"
+              className="inline-flex items-center gap-3 mb-5 group"
+            >
+              <div className="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-500 transition-colors">
+                <Phone className="w-6 h-6 text-white" />
               </div>
               <div>
-                <span className="font-bold text-lg text-white font-['Poppins']">PrintCraft</span>
-                <span className="block text-xs text-blue-400">Web Solutions</span>
+                <div className="text-white font-bold text-2xl font-['Poppins'] group-hover:text-blue-400 transition-colors">
+                  +91 9905429650
+                </div>
+                <div className="text-gray-500 text-xs">Tap to call · Available 9am–8pm</div>
               </div>
-            </div>
-            <p className="text-sm leading-relaxed max-w-xs">
+            </a>
+
+            <p className="text-sm leading-relaxed max-w-xs mb-5">
               Professional websites for stationery shops, Xerox centers, printing shops, and local
               businesses. Starting from ₹5,000.
             </p>
-            <div className="mt-4 space-y-2">
+
+            {/* Contact actions */}
+            <div className="flex flex-col gap-2">
               <a
                 href="https://wa.me/919905429650"
-                className="flex items-center gap-2 text-sm hover:text-green-400 transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm text-green-400 hover:text-green-300 transition-colors font-medium"
               >
-                <Phone className="w-4 h-4" />
-                +91 9905429650
-              </a>
-              <a
-                href="mailto:contact@printcraft.in"
-                className="flex items-center gap-2 text-sm hover:text-blue-400 transition-colors"
-              >
-                <Mail className="w-4 h-4" />
-                contact@printcraft.in
+                <MessageCircle className="w-4 h-4" />
+                WhatsApp: +91 9905429650
               </a>
               <div className="flex items-center gap-2 text-sm">
-                <MapPin className="w-4 h-4" />
+                <MapPin className="w-4 h-4 text-gray-500" />
                 Bihar, India
               </div>
+            </div>
+
+            {/* Quick contact buttons */}
+            <div className="flex gap-3 mt-5">
+              <a
+                href="tel:+919905429650"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600/20 border border-blue-600/30 text-blue-400 text-sm font-semibold hover:bg-blue-600/30 transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5" />
+                Call Now
+              </a>
+              <a
+                href="https://wa.me/919905429650"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-green-600/20 border border-green-600/30 text-green-400 text-sm font-semibold hover:bg-green-600/30 transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                WhatsApp
+              </a>
             </div>
           </div>
 
@@ -75,28 +100,35 @@ export default function Footer() {
                 { label: "Services", href: "#services" },
                 { label: "Features", href: "#features" },
                 { label: "Pricing", href: "#pricing" },
-                { label: "Contact", href: "#contact" },
+                { label: "Contact Us", href: "#contact" },
               ].map((link) => (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="hover:text-white transition-colors"
-                  >
+                  <a href={link.href} className="hover:text-white transition-colors">
                     {link.label}
                   </a>
                 </li>
               ))}
             </ul>
+
+            {/* Contact Us shortcut */}
+            <a
+              href="#contact"
+              className="mt-5 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-amber-400 text-white font-bold text-sm hover:bg-amber-500 transition-colors"
+            >
+              Request Free Demo
+            </a>
           </div>
         </div>
 
         {/* Bottom */}
         <div className="border-t border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <p>© {year} PrintCraft Web Solutions. All rights reserved.</p>
-          <div className="flex gap-4">
-            <span className="hover:text-white transition-colors cursor-pointer">Privacy Policy</span>
-            <span className="hover:text-white transition-colors cursor-pointer">Terms of Service</span>
-          </div>
+          <p>© {year} · Web Design Services · +91 9905429650 · Bihar, India</p>
+          <a
+            href="tel:+919905429650"
+            className="text-blue-400 hover:text-blue-300 font-semibold transition-colors"
+          >
+            Call: +91 9905429650
+          </a>
         </div>
       </div>
     </footer>

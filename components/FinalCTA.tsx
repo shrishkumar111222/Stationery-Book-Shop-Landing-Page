@@ -52,7 +52,7 @@ export default function FinalCTA() {
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-amber-400 text-white font-bold text-lg shadow-xl shadow-amber-500/30 hover:shadow-amber-500/50 transition-all duration-300"
             >
               <Play className="w-5 h-5" />
-              Request Free Demo
+              Contact Us
             </motion.a>
             <motion.a
               href="https://wa.me/919905429650"

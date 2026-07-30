@@ -11,12 +11,6 @@ const designs = [
     bestFor: ["Stationery Shops", "School Supplies", "Office Supplies", "Gift & Stationery Stores"],
     demoUrl: "https://shrishkumar111222.github.io/Modern-Commerce-GIFT-Website-/",
     badge: null,
-    color: "from-blue-600 to-blue-800",
-    accent: "#2563EB",
-    preview: [
-      { type: "bar", w: "60%", h: 4, bg: "bg-blue-600" },
-      { type: "bar", w: "40%", h: 3, bg: "bg-blue-400" },
-    ],
   },
   {
     id: 2,
@@ -25,9 +19,6 @@ const designs = [
     bestFor: ["School Stores", "Kids Stationery", "Book Shops", "Educational Supplies"],
     demoUrl: "https://shrishkumar111222.github.io/Demo-2-Kids-Stationery-Store/",
     badge: null,
-    color: "from-purple-600 to-pink-600",
-    accent: "#9333ea",
-    preview: [],
   },
   {
     id: 3,
@@ -41,9 +32,6 @@ const designs = [
     ],
     demoUrl: "https://shrishkumar111222.github.io/Local-Stationery-Xerox-Printing-Shop/",
     badge: "Most Popular",
-    color: "from-amber-500 to-orange-600",
-    accent: "#F59E0B",
-    preview: [],
   },
 ];
 
@@ -105,49 +93,38 @@ export default function DesignStyles() {
             >
               {/* Featured badge */}
               {design.badge && (
-                <div className="absolute top-4 right-4 z-10 flex items-center gap-1 bg-amber-400 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                <div className="absolute top-3 right-3 z-20 flex items-center gap-1 bg-amber-400 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
                   <Star className="w-3 h-3 fill-white" />
                   {design.badge}
                 </div>
               )}
 
-              {/* Preview area */}
-              <div
-                className={`relative h-52 bg-gradient-to-br ${design.color} overflow-hidden`}
-              >
-                {/* Fake website preview */}
-                <div className="absolute inset-2 bg-white/10 rounded-xl backdrop-blur-sm p-3">
-                  {/* Nav */}
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="w-16 h-2.5 bg-white/60 rounded" />
-                    <div className="flex gap-1.5">
-                      <div className="w-8 h-2 bg-white/40 rounded" />
-                      <div className="w-8 h-2 bg-white/40 rounded" />
-                      <div className="w-14 h-5 bg-white/80 rounded-lg" />
-                    </div>
-                  </div>
-                  {/* Hero content */}
-                  <div className="mb-3">
-                    <div className="w-4/5 h-4 bg-white/60 rounded mb-2" />
-                    <div className="w-3/5 h-3 bg-white/40 rounded mb-3" />
-                    <div className="flex gap-2">
-                      <div className="w-20 h-6 bg-white rounded-lg" />
-                      <div className="w-20 h-6 bg-white/30 border border-white/50 rounded-lg" />
-                    </div>
-                  </div>
-                  {/* Products/services grid */}
-                  <div className="grid grid-cols-4 gap-1.5">
-                    {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-                      <div key={i} className="bg-white/20 rounded-lg p-2">
-                        <div className="w-full h-4 bg-white/30 rounded mb-1" />
-                        <div className="w-3/4 h-1.5 bg-white/20 rounded" />
-                      </div>
-                    ))}
-                  </div>
+              {/* REAL WEBSITE PREVIEW via iframe */}
+              <div className="relative h-56 overflow-hidden bg-gray-100">
+                {/* iframe scaled to show actual website */}
+                <div
+                  className="absolute top-0 left-0 pointer-events-none"
+                  style={{ width: "200%", height: "200%", transform: "scale(0.5)", transformOrigin: "0 0" }}
+                >
+                  <iframe
+                    src={design.demoUrl}
+                    title={`Preview of ${design.title}`}
+                    scrolling="no"
+                    loading="lazy"
+                    className="w-full h-full border-0 block"
+                    style={{ minHeight: "600px" }}
+                  />
                 </div>
-                {/* Overlay decoration */}
-                <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-white/5 rounded-full" />
-                <div className="absolute -top-6 -left-6 w-20 h-20 bg-white/5 rounded-full" />
+                {/* Gradient overlay so bottom blends into card */}
+                <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white to-transparent z-10 pointer-events-none" />
+                {/* Click overlay — opens demo in new tab */}
+                <a
+                  href={design.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute inset-0 z-10"
+                  aria-label={`Open ${design.title} live demo`}
+                />
               </div>
 
               {/* Card content */}
