@@ -1,23 +1,23 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageCircle, Play, ChevronDown, Phone } from "lucide-react";
+import { MessageCircle, ChevronDown } from "lucide-react";
 
 const trustPoints = [
   "Mobile Responsive",
   "WhatsApp Inquiry",
-  "Google Maps Integration",
+  "Google Maps",
   "Fast Loading",
   "Professional Design",
-  "Starting From ₹5,000",
+  "Starting ₹5,000",
 ];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 30 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.12, duration: 0.6 },
+    transition: { delay: i * 0.1, duration: 0.55 },
   }),
 };
 
@@ -25,40 +25,29 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden hero-gradient pt-20"
+      className="relative min-h-screen flex items-center overflow-hidden hero-gradient pt-16"
     >
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 -left-40 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 right-1/4 w-64 h-64 bg-amber-400/5 rounded-full blur-3xl" />
-        {/* Grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
+      {/* Subtle background pattern */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-400/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Content */}
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20 w-full">
+        <div className="grid lg:grid-cols-2 gap-14 items-center">
+
+          {/* Left — content */}
           <div>
-            {/* Badge */}
+            {/* Pill badge */}
             <motion.div
               custom={0}
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6"
+              className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-7"
             >
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              <span className="text-white/90 text-sm font-medium">
-                Professional Web Solutions for Local Businesses
-              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+              <span className="text-white/85 text-sm">Web Solutions for Local Businesses</span>
             </motion.div>
 
             {/* Headline */}
@@ -67,15 +56,13 @@ export default function HeroSection() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6 font-['Poppins']"
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] mb-5 font-['Poppins']"
             >
               Your Shop is Open{" "}
-              <span className="text-amber-400">12 Hours</span> a Day.
+              <span className="text-amber-400">12 Hours</span>.
               <br />
-              Your Website Works{" "}
-              <span className="relative">
-                <span className="text-amber-400">24/7.</span>
-              </span>
+              Your Website Runs{" "}
+              <span className="text-amber-400">24/7</span>.
             </motion.h1>
 
             {/* Subheading */}
@@ -84,38 +71,31 @@ export default function HeroSection() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              className="text-blue-100 text-lg leading-relaxed mb-8 max-w-xl"
+              className="text-blue-100/90 text-lg leading-relaxed mb-8 max-w-lg"
             >
-              Customers search online before visiting a stationery store, Xerox center, or
-              printing shop. A professional website helps customers find your services, contact
-              you instantly, and choose your business over competitors.
+              Customers search online before visiting any shop. A professional website
+              helps them find you, contact you, and choose you over competitors.
             </motion.p>
 
-            {/* Trust Points */}
+            {/* Trust checkmarks */}
             <motion.div
               custom={3}
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              className="grid grid-cols-2 gap-2 mb-8"
+              className="grid grid-cols-2 gap-y-2.5 gap-x-4 mb-9"
             >
-              {trustPoints.map((point, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-amber-400/20 border border-amber-400/50 flex items-center justify-center flex-shrink-0">
-                    <svg className="w-3 h-3 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
-                      <path
-                        fillRule="evenodd"
-                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </span>
-                  <span className="text-white/90 text-sm font-medium">{point}</span>
+              {trustPoints.map((point) => (
+                <div key={point} className="flex items-center gap-2">
+                  <svg className="w-4 h-4 text-amber-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                  </svg>
+                  <span className="text-white/85 text-sm">{point}</span>
                 </div>
               ))}
             </motion.div>
 
-            {/* CTA Buttons */}
+            {/* CTAs — clean, two buttons */}
             <motion.div
               custom={4}
               variants={fadeUp}
@@ -125,164 +105,132 @@ export default function HeroSection() {
             >
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 text-white font-bold text-base shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 hover:scale-105 transition-all duration-300"
+                className="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-amber-400 text-white font-bold text-base hover:bg-amber-500 hover:scale-105 transition-all duration-300 shadow-lg shadow-amber-500/25"
               >
-                <Play className="w-4 h-4" />
                 Contact Us
               </a>
               <a
                 href="https://wa.me/919905429650"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/30 text-white font-bold text-base hover:bg-white/20 hover:scale-105 transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-white/10 border border-white/25 text-white font-bold text-base hover:bg-white/20 transition-all duration-300"
               >
                 <MessageCircle className="w-5 h-5 text-green-400" />
-                Chat on WhatsApp
+                WhatsApp Us
               </a>
             </motion.div>
 
-            {/* Phone number — prominent clickable */}
-            <motion.div
+            {/* Phone — clean one-liner */}
+            <motion.a
               custom={5}
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              className="mt-5"
+              href="tel:+919905429650"
+              className="inline-flex items-center gap-2 mt-5 text-blue-200 hover:text-white transition-colors text-sm"
             >
-              <a
-                href="tel:+919905429650"
-                className="inline-flex items-center gap-3 group"
-              >
-                <div className="w-10 h-10 rounded-full bg-white/15 border border-white/30 flex items-center justify-center group-hover:bg-white/25 transition-colors">
-                  <Phone className="w-4 h-4 text-amber-400" />
-                </div>
-                <div>
-                  <div className="text-white font-bold text-xl font-['Poppins'] group-hover:text-amber-400 transition-colors">
-                    +91 9905429650
-                  </div>
-                  <div className="text-blue-300 text-xs">Tap to call · Free consultation</div>
-                </div>
-              </a>
-            </motion.div>
+              📞{" "}
+              <span className="font-semibold text-white">+91 9905429650</span>
+              <span className="text-blue-300">· Free call</span>
+            </motion.a>
           </div>
 
-          {/* Right: Mockup */}
+          {/* Right — browser mockup */}
           <motion.div
-            initial={{ opacity: 0, x: 60 }}
+            initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3,  }}
-            className="relative hidden lg:flex justify-center"
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="hidden lg:block"
           >
-            {/* Browser Mockup */}
-            <div className="relative w-full max-w-lg animate-float">
-              {/* Browser frame */}
+            <div className="relative max-w-md mx-auto animate-float">
+              {/* Browser chrome */}
               <div className="rounded-2xl overflow-hidden shadow-2xl shadow-black/40 border border-white/10">
-                {/* Browser top bar */}
-                <div className="bg-gray-800 px-4 py-3 flex items-center gap-2">
+                <div className="bg-gray-800 px-4 py-2.5 flex items-center gap-3">
                   <div className="flex gap-1.5">
-                    <div className="w-3 h-3 rounded-full bg-red-500" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                    <div className="w-3 h-3 rounded-full bg-green-500" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
                   </div>
-                  <div className="flex-1 mx-4 bg-gray-700 rounded-lg px-3 py-1 flex items-center gap-2">
-                    <svg className="w-3 h-3 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
-                      <path
-                        fillRule="evenodd"
-                        d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    <span className="text-gray-400 text-xs">yourshopname.com</span>
+                  <div className="flex-1 bg-gray-700/80 rounded-md px-3 py-1 text-gray-400 text-xs">
+                    yourshopname.com
                   </div>
                 </div>
-                {/* Website preview */}
-                <div className="bg-gradient-to-br from-blue-900 to-blue-700 p-6 min-h-[340px] relative overflow-hidden">
-                  {/* Fake website content */}
-                  <div className="space-y-4">
-                    {/* Nav */}
-                    <div className="flex items-center justify-between bg-white/10 rounded-lg px-4 py-2">
-                      <div className="w-20 h-3 bg-white/40 rounded" />
-                      <div className="flex gap-3">
-                        {[1, 2, 3].map((i) => (
-                          <div key={i} className="w-10 h-2 bg-white/30 rounded" />
-                        ))}
-                        <div className="w-16 h-5 bg-amber-400 rounded-lg" />
-                      </div>
-                    </div>
-                    {/* Hero */}
-                    <div className="text-center py-6">
-                      <div className="w-3/4 h-6 bg-white/50 rounded mx-auto mb-3" />
-                      <div className="w-1/2 h-4 bg-white/30 rounded mx-auto mb-6" />
-                      <div className="flex justify-center gap-3">
-                        <div className="w-24 h-8 bg-amber-400 rounded-xl" />
-                        <div className="w-24 h-8 bg-white/20 border border-white/30 rounded-xl" />
-                      </div>
-                    </div>
-                    {/* Services grid */}
-                    <div className="grid grid-cols-3 gap-2">
-                      {[1, 2, 3, 4, 5, 6].map((i) => (
-                        <div key={i} className="bg-white/10 rounded-xl p-3 text-center">
-                          <div className="w-8 h-8 bg-amber-400/30 rounded-lg mx-auto mb-1" />
-                          <div className="w-full h-2 bg-white/30 rounded" />
-                        </div>
-                      ))}
+
+                {/* Fake site content */}
+                <div className="bg-gradient-to-br from-blue-900 to-blue-700 p-5 min-h-[300px] relative">
+                  {/* Fake nav */}
+                  <div className="flex items-center justify-between mb-5 bg-white/10 rounded-lg px-4 py-2">
+                    <div className="w-16 h-2.5 bg-white/50 rounded" />
+                    <div className="flex gap-2">
+                      <div className="w-8 h-2 bg-white/30 rounded" />
+                      <div className="w-8 h-2 bg-white/30 rounded" />
+                      <div className="w-16 h-5 bg-amber-400 rounded-lg" />
                     </div>
                   </div>
+                  {/* Fake hero */}
+                  <div className="mb-5">
+                    <div className="w-4/5 h-5 bg-white/60 rounded mb-2.5" />
+                    <div className="w-3/5 h-3.5 bg-white/35 rounded mb-4" />
+                    <div className="flex gap-2">
+                      <div className="w-24 h-8 bg-amber-400 rounded-xl" />
+                      <div className="w-24 h-8 bg-white/20 border border-white/30 rounded-xl" />
+                    </div>
+                  </div>
+                  {/* Fake services */}
+                  <div className="grid grid-cols-3 gap-2">
+                    {[1,2,3,4,5,6].map((i) => (
+                      <div key={i} className="bg-white/10 rounded-xl p-2.5 text-center">
+                        <div className="w-7 h-7 bg-amber-400/30 rounded-lg mx-auto mb-1.5" />
+                        <div className="w-full h-1.5 bg-white/25 rounded" />
+                      </div>
+                    ))}
+                  </div>
+
                   {/* Floating badges */}
                   <motion.div
-                    animate={{ y: [0, -6, 0] }}
-                    transition={{ repeat: Infinity, duration: 2.5,  }}
-                    className="absolute top-4 right-4 bg-white rounded-xl shadow-lg px-3 py-2"
+                    animate={{ y: [0, -5, 0] }}
+                    transition={{ repeat: Infinity, duration: 2.5 }}
+                    className="absolute top-4 right-4 bg-white rounded-xl px-3 py-1.5 shadow-lg"
                   >
-                    <div className="flex items-center gap-1">
-                      <div className="w-3 h-3 rounded-full bg-green-400" />
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-green-400" />
                       <span className="text-xs font-bold text-gray-800">Online 24/7</span>
                     </div>
-                  </motion.div>
-                  <motion.div
-                    animate={{ y: [0, 6, 0] }}
-                    transition={{ repeat: Infinity, duration: 3, delay: 0.5 }}
-                    className="absolute bottom-4 left-4 bg-amber-400 rounded-xl shadow-lg px-3 py-2"
-                  >
-                    <span className="text-xs font-bold text-white">✓ Mobile Ready</span>
                   </motion.div>
                 </div>
               </div>
 
-              {/* Glow */}
-              <div className="absolute -inset-4 bg-blue-400/10 rounded-3xl blur-2xl -z-10" />
+              {/* Stat chips */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.9 }}
+                className="absolute -right-5 top-1/4 bg-white rounded-2xl shadow-xl px-4 py-3"
+              >
+                <div className="text-2xl font-black text-blue-900 font-['Poppins']">500+</div>
+                <div className="text-xs text-gray-400">Happy Clients</div>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.1 }}
+                className="absolute -left-5 bottom-1/4 bg-amber-400 rounded-2xl shadow-xl px-4 py-3"
+              >
+                <div className="text-2xl font-black text-white font-['Poppins']">₹5K</div>
+                <div className="text-xs text-white/80">Starting Price</div>
+              </motion.div>
             </div>
-
-            {/* Side stats */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.8, duration: 0.6 }}
-              className="absolute -right-6 top-1/3 bg-white rounded-2xl shadow-2xl p-4 text-center"
-            >
-              <div className="text-3xl font-black text-blue-900 font-['Poppins']">500+</div>
-              <div className="text-xs text-gray-500 font-medium mt-1">Businesses Online</div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 1, duration: 0.6 }}
-              className="absolute -left-6 bottom-1/4 bg-white rounded-2xl shadow-2xl p-4 text-center"
-            >
-              <div className="text-3xl font-black text-amber-500 font-['Poppins']">₹5K</div>
-              <div className="text-xs text-gray-500 font-medium mt-1">Starting Price</div>
-            </motion.div>
           </motion.div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Scroll hint */}
       <motion.div
-        animate={{ y: [0, 8, 0] }}
+        animate={{ y: [0, 6, 0] }}
         transition={{ repeat: Infinity, duration: 2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50"
+        className="absolute bottom-7 left-1/2 -translate-x-1/2 text-white/30"
       >
-        <ChevronDown className="w-6 h-6" />
+        <ChevronDown className="w-5 h-5" />
       </motion.div>
     </section>
   );
